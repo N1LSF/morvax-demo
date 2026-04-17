@@ -1,0 +1,225 @@
+/* ==========================================================================
+   MORVAX — Animations
+   Принципы:
+   - [data-reveal] элементы скрыты по умолчанию через CSS
+   - JS добавляет .revealed при попадании в viewport (IntersectionObserver)
+   - CSS делает animation через transition (НЕ @keyframes)
+   - Каждая секция — изолированный контекст для stagger
+   - transition-delay для stagger и data-reveal-delay выставляется
+     через inline style в JS — не через CSS-классы
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   Базовые состояния [data-reveal]
+   -------------------------------------------------------------------------- */
+
+/* Fade + translateY (дефолт) — более драматичный сдвиг */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity   0.8s var(--ease-out-expo),
+    transform 0.8s var(--ease-out-expo);
+}
+
+/* Fade + translateX слева */
+[data-reveal="left"] {
+  opacity: 0;
+  transform: translateX(-48px);
+  transition:
+    opacity   0.8s var(--ease-out-expo),
+    transform 0.8s var(--ease-out-expo);
+}
+
+/* Fade + translateX справа */
+[data-reveal="right"] {
+  opacity: 0;
+  transform: translateX(48px);
+  transition:
+    opacity   0.8s var(--ease-out-expo),
+    transform 0.8s var(--ease-out-expo);
+}
+
+/* Fade + scale — для карточек, медиа */
+[data-reveal="scale"] {
+  opacity: 0;
+  transform: scale(0.92) translateY(20px);
+  transition:
+    opacity   0.75s var(--ease-out-quart),
+    transform 0.75s var(--ease-out-expo);
+}
+
+/* Clip-path — theatrical reveal для текста */
+[data-reveal="clip"] {
+  opacity: 1;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 0.9s var(--ease-out-expo);
+}
+
+
+/* --------------------------------------------------------------------------
+   Revealed state — единый для всех типов
+   -------------------------------------------------------------------------- */
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0% 0);
+}
+
+
+/* --------------------------------------------------------------------------
+   Stagger-дети [data-reveal-child]
+   Delay и .revealed добавляются через JS (i × 0.08s).
+   -------------------------------------------------------------------------- */
+
+[data-reveal-child] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity   0.65s var(--ease-out-expo),
+    transform 0.65s var(--ease-out-expo);
+}
+
+[data-reveal-child].revealed {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   Marquee — бесконечная лента
+   -------------------------------------------------------------------------- */
+
+.marquee {
+  overflow: hidden;
+  user-select: none;
+}
+
+.marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.marquee__track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee__item {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  padding: 0 var(--space-xl);
+}
+
+.marquee__sep {
+  color: var(--accent);
+  font-size: 0.5rem;
+  flex-shrink: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   Hover-утилиты
+   -------------------------------------------------------------------------- */
+
+.hover-lift {
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
+}
+
+.hover-glow:hover {
+  box-shadow: var(--shadow-glow-strong);
+}
+
+
+/* --------------------------------------------------------------------------
+   Параллакс
+   -------------------------------------------------------------------------- */
+
+.parallax-layer {
+  will-change: transform;
+}
+
+
+/* --------------------------------------------------------------------------
+   Декоративные @keyframes
+   -------------------------------------------------------------------------- */
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50%       { box-shadow: var(--shadow-glow); }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2.5s var(--ease-in-out) infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.cursor-blink::after {
+  content: '|';
+  margin-left: 2px;
+  color: var(--accent);
+  animation: blink 1s step-end infinite;
+}
+
+/* Shimmer — для скелетонов */
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-card) 25%,
+    var(--bg-elevated) 50%,
+    var(--bg-card) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease infinite;
+}
+
+
+/* --------------------------------------------------------------------------
+   Fallback: prefers-reduced-motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal-child] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .marquee__track {
+    animation: none;
+  }
+
+  body::after {
+    animation: none;
+  }
+}

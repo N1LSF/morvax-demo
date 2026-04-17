@@ -1,0 +1,169 @@
+/* ==========================================================================
+   MORVAX — Booking Modal
+   ========================================================================== */
+
+.booking-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end; /* bottom sheet на мобайле */
+  justify-content: center;
+}
+
+.booking-modal.is-open {
+  pointer-events: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   Backdrop
+   -------------------------------------------------------------------------- */
+
+.booking-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-out-quart);
+}
+
+.booking-modal.is-open .booking-modal__backdrop {
+  opacity: 1;
+}
+
+
+/* --------------------------------------------------------------------------
+   Sheet (bottom sheet на мобайле)
+   -------------------------------------------------------------------------- */
+
+.booking-modal__sheet {
+  position: relative;
+  width: 100%;
+  background: var(--bg-card);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  padding: 32px 24px;
+  padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  transition:
+    transform 0.35s var(--ease-out-expo);
+}
+
+.booking-modal.is-open .booking-modal__sheet {
+  transform: translateY(0);
+}
+
+
+/* --------------------------------------------------------------------------
+   Drag handle (мобайл)
+   -------------------------------------------------------------------------- */
+
+.booking-modal__sheet::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-full);
+  margin: 0 auto 28px;
+}
+
+
+/* --------------------------------------------------------------------------
+   Title
+   -------------------------------------------------------------------------- */
+
+.booking-modal__title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+
+/* --------------------------------------------------------------------------
+   Options
+   -------------------------------------------------------------------------- */
+
+.booking-modal__option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  margin-bottom: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  border: 1px solid transparent;
+  transition:
+    background    0.2s var(--ease-out-quart),
+    border-color  0.2s var(--ease-out-quart);
+}
+
+.booking-modal__option:last-child {
+  margin-bottom: 0;
+}
+
+.booking-modal__option:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--accent);
+}
+
+.booking-modal__pin {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  line-height: 1;
+  filter: grayscale(1) brightness(0.9); /* убираем яркость emoji */
+}
+
+.booking-modal__option div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.booking-modal__option strong {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.booking-modal__option span {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+
+/* --------------------------------------------------------------------------
+   Desktop — centered modal
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 768px) {
+  .booking-modal {
+    align-items: center;
+  }
+
+  .booking-modal__sheet {
+    width: 400px;
+    border-radius: var(--radius-lg);
+    padding-bottom: 32px;
+    transform: translateY(-8px) scale(0.97);
+    opacity: 0;
+    transition:
+      transform 0.35s var(--ease-out-expo),
+      opacity   0.25s var(--ease-out-quart);
+  }
+
+  .booking-modal__sheet::before {
+    display: none; /* убираем drag handle на десктопе */
+  }
+
+  .booking-modal.is-open .booking-modal__sheet {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}

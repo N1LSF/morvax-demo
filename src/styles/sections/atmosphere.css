@@ -1,0 +1,263 @@
+/* ==========================================================================
+   MORVAX — Section: Atmosphere (Bento Grid)
+   ========================================================================== */
+
+.atmosphere {
+  padding: var(--space-5xl) 0;
+}
+
+.atmosphere__header {
+  margin-bottom: var(--space-3xl);
+}
+
+.atmosphere__heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  max-width: 20ch;
+}
+
+
+/* --------------------------------------------------------------------------
+   Bento Grid — 3 cols × 2 rows
+   -------------------------------------------------------------------------- */
+
+.atmosphere__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+
+/* --------------------------------------------------------------------------
+   Фото-ячейка
+   -------------------------------------------------------------------------- */
+
+.atm-photo {
+  position: relative;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  isolation: isolate;
+  cursor: pointer;
+}
+
+.atm-photo__inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  background: var(--bg-elevated);
+  transition:
+    transform  0.5s var(--ease-out-expo),
+    filter     0.5s var(--ease-out-expo);
+}
+
+.atm-photo:hover .atm-photo__inner {
+  transform: scale(1.04);
+  filter: brightness(1.12);
+}
+
+.atm-photo__label {
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1.8;
+}
+
+/* Real image (swap in later) */
+.atm-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform 0.5s var(--ease-out-expo),
+    filter    0.5s var(--ease-out-expo);
+}
+
+.atm-photo:hover img {
+  transform: scale(1.04);
+  filter: brightness(1.12);
+}
+
+
+/* --------------------------------------------------------------------------
+   Карточка с данными
+   -------------------------------------------------------------------------- */
+
+.atm-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  aspect-ratio: 4 / 3;
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.3s var(--ease-out-quart),
+    box-shadow   0.3s var(--ease-out-quart);
+}
+
+.atm-card:hover {
+  border-color: rgba(212, 113, 74, 0.15);
+  box-shadow: var(--shadow-md);
+}
+
+/* Radial accent glow in corner */
+.atm-card::after {
+  content: '';
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(212, 113, 74, 0.07), transparent 70%);
+  pointer-events: none;
+}
+
+/* Icon badge */
+.atm-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--accent-muted);
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Stat: big number + unit label */
+.atm-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1;
+}
+
+.atm-stat__number {
+  font-family: var(--font-heading);
+  font-size: 3.25rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-tightest);
+  color: var(--accent);
+  line-height: 1;
+}
+
+.atm-stat__unit {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: var(--tracking-snug);
+  text-transform: uppercase;
+}
+
+/* Tag-list below stat */
+.atm-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.atm-tag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-full);
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+/* Feature list (icon + text rows) */
+.atm-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: auto;
+}
+
+.atm-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.atm-list__item svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Bold headline inside card */
+.atm-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-snug);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.atm-card__body {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-top: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   Адаптив
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .atmosphere__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .atmosphere__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .atm-photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  .atm-card {
+    aspect-ratio: auto;
+    min-height: 180px;
+  }
+
+  .atm-stat__number {
+    font-size: 2.5rem;
+  }
+}

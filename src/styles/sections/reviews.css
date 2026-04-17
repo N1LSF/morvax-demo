@@ -1,0 +1,236 @@
+/* ==========================================================================
+   MORVAX — Section: Reviews (Отзывы)
+   ========================================================================== */
+
+.reviews {
+  padding: var(--space-5xl) 0;
+  overflow: hidden;
+}
+
+
+/* --------------------------------------------------------------------------
+   Шапка: рейтинг
+   -------------------------------------------------------------------------- */
+
+.reviews__header {
+  text-align: center;
+  margin-bottom: var(--space-3xl);
+}
+
+.reviews__score {
+  font-family: var(--font-heading);
+  font-size: clamp(4rem, 8vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--tracking-tightest);
+  color: var(--accent);
+  display: block;
+}
+
+.reviews__stars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: var(--space-sm) 0;
+}
+
+.reviews__stars svg {
+  color: var(--accent);
+}
+
+.reviews__meta {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+
+/* --------------------------------------------------------------------------
+   Двойная лента отзывов
+   -------------------------------------------------------------------------- */
+
+.reviews__belt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  /* opacity приходит через reveal */
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out-expo);
+}
+
+.reviews__belt.revealed {
+  opacity: 1;
+}
+
+/* Строка — горизонтальная лента */
+.reviews__row {
+  overflow: hidden;
+  /* Fade-маски по краям */
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+.reviews__track {
+  display: flex;
+  gap: var(--space-md);
+  width: max-content;
+}
+
+/* Верхний ряд → влево */
+.reviews__row--left .reviews__track {
+  animation: reviews-left 30s linear infinite;
+}
+
+/* Нижний ряд → вправо */
+.reviews__row--right .reviews__track {
+  animation: reviews-right 30s linear infinite;
+}
+
+/* Пауза на hover */
+.reviews__row:hover .reviews__track {
+  animation-play-state: paused;
+}
+
+@keyframes reviews-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes reviews-right {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+
+/* --------------------------------------------------------------------------
+   Карточка отзыва
+   -------------------------------------------------------------------------- */
+
+.review-card {
+  width: 300px;
+  flex-shrink: 0;
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  user-select: none;
+}
+
+.review-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.review-card__name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.review-card__stars {
+  display: flex;
+  gap: 2px;
+}
+
+.review-card__stars svg {
+  color: var(--accent);
+  width: 12px;
+  height: 12px;
+}
+
+.review-card__text {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  /* Ограничиваем 3 строками */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.review-card__source {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  margin-top: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   CTA под лентой
+   -------------------------------------------------------------------------- */
+
+.reviews__cta {
+  text-align: center;
+  margin-top: var(--space-2xl);
+}
+
+.reviews__all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.2s var(--ease-out-quart);
+}
+
+.reviews__all-link::after {
+  content: '→';
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.reviews__all-link:hover {
+  color: var(--accent);
+}
+
+.reviews__all-link:hover::after {
+  transform: translateX(4px);
+}
+
+
+/* --------------------------------------------------------------------------
+   Адаптив
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  /* Один ряд, чуть быстрее */
+  .reviews__row--right {
+    display: none;
+  }
+
+  .reviews__row--left .reviews__track {
+    animation-duration: 25s;
+  }
+
+  .review-card {
+    width: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews__track {
+    animation: none !important;
+  }
+}

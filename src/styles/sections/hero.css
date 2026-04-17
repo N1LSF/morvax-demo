@@ -1,0 +1,351 @@
+/* ==========================================================================
+   MORVAX — Section: Hero
+   Full-bleed background video, content centred over dark overlay.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   Section shell
+   -------------------------------------------------------------------------- */
+
+.hero {
+  min-height: 100dvh;
+  padding-top: 64px;   /* header height */
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* --------------------------------------------------------------------------
+   Background layer: video + fallback image + dark overlay
+   -------------------------------------------------------------------------- */
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  filter: blur(6px);
+  transform: scale(1.04); /* pushes blur-edge artifacts outside overflow:hidden */
+}
+
+/* Video and mobile image share the same full-fill rules */
+.hero__bg-video,
+.hero__bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Mobile image hidden by default; video.js shows it on small screens */
+.hero__bg-img {
+  display: none;
+}
+
+/* Darkening gradient overlay
+   — lighter at top so the navbar stands out
+   — stronger in the middle where text lives
+   — fades to page background at the very bottom (seamless transition) */
+.hero__bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(10, 8, 6, 0.55)  0%,
+      rgba(10, 8, 6, 0.70)  40%,
+      rgba(10, 8, 6, 0.82)  70%,
+      rgba(10, 8, 6, 0.95)  88%,
+      rgba(10, 8, 6, 1.00) 100%
+    );
+  pointer-events: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   Content wrapper
+   -------------------------------------------------------------------------- */
+
+.hero__body {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+
+  /* Сброс container-центрирования: контент прижат к левому краю */
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: clamp(20px, 4vw, 72px);
+  padding-block: var(--space-2xl);
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  max-width: 72ch;
+}
+
+
+/* --------------------------------------------------------------------------
+   Eyebrow
+   -------------------------------------------------------------------------- */
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+
+
+/* --------------------------------------------------------------------------
+   Title
+   -------------------------------------------------------------------------- */
+
+.hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 6.5vw, 6rem);
+  font-weight: 700;
+  line-height: 0.93;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  /* Slight text-shadow so letters pop on any video frame */
+  text-shadow: 0 2px 32px rgba(0, 0, 0, 0.6);
+}
+
+.hero__accent {
+  color: var(--accent);
+  display: block;
+}
+
+.hero__title-rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(212, 113, 74, 0.4), transparent);
+  margin-top: var(--space-md);
+}
+
+
+/* --------------------------------------------------------------------------
+   Subtitle
+   -------------------------------------------------------------------------- */
+
+.hero__subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 44ch;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}
+
+
+/* --------------------------------------------------------------------------
+   CTA row
+   -------------------------------------------------------------------------- */
+
+.hero__cta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.hero__link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  transition: color 0.25s var(--ease-out-quart);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.hero__link::after {
+  content: '→';
+  font-size: 1em;
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.hero__link:hover {
+  color: var(--accent);
+}
+
+.hero__link:hover::after {
+  transform: translateX(4px);
+}
+
+
+/* --------------------------------------------------------------------------
+   Trust bar — marquee belt
+   -------------------------------------------------------------------------- */
+
+.hero__trust {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-block: var(--space-md);
+  position: relative;
+  z-index: 1;
+  /* Sits at the bottom of the section */
+}
+
+/* Fade-masks left/right edge */
+.hero__trust::before,
+.hero__trust::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero__trust::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--bg-primary), transparent);
+}
+
+.hero__trust::after {
+  right: 0;
+  background: linear-gradient(-90deg, var(--bg-primary), transparent);
+}
+
+
+/* --------------------------------------------------------------------------
+   Entrance animations — triggered by body.is-loaded (set in hero.js)
+   -------------------------------------------------------------------------- */
+
+.hero__eyebrow,
+.hero__title,
+.hero__subtitle,
+.hero__cta,
+.hero__trust {
+  opacity: 0;
+}
+
+body.is-loaded .hero__eyebrow {
+  animation: heroFadeUp 0.7s var(--ease-out-expo) 0.05s forwards;
+}
+
+body.is-loaded .hero__title {
+  animation: heroFadeUp 0.9s var(--ease-out-expo) 0.15s forwards;
+}
+
+body.is-loaded .hero__subtitle {
+  animation: heroFadeUp 0.8s var(--ease-out-expo) 0.28s forwards;
+}
+
+body.is-loaded .hero__cta {
+  animation: heroFadeUp 0.8s var(--ease-out-expo) 0.4s forwards;
+}
+
+body.is-loaded .hero__trust {
+  animation: heroFadeUp 0.6s var(--ease-out-expo) 0.55s forwards;
+}
+
+body.is-loaded .hero__bg-video,
+body.is-loaded .hero__bg-img {
+  animation: heroBgReveal 1.6s var(--ease-out-expo) 0s forwards;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes heroBgReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__eyebrow,
+  .hero__title,
+  .hero__subtitle,
+  .hero__cta,
+  .hero__trust,
+  .hero__bg-video,
+  .hero__bg-img {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .hero__title {
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .hero__body {
+    padding-block: var(--space-xl);
+  }
+
+  .hero__content {
+    gap: var(--space-lg);
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, 9vw, 3rem);
+    line-height: 0.95;
+  }
+
+  .hero__subtitle {
+    font-size: 0.9375rem;
+  }
+
+  .hero__cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__title {
+    font-size: clamp(2rem, 10vw, 2.75rem);
+  }
+}

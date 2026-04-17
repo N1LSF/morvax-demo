@@ -1,0 +1,140 @@
+/* ==========================================================================
+   MORVAX — Modern CSS Reset
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Предотвращаем изменение размера шрифта при повороте на iOS */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Плавный скролл */
+  scroll-behavior: smooth;
+  /* Фон переносим на html, чтобы body::before (паттерн) мог лечь под контент */
+  background-color: var(--bg-primary);
+}
+
+body {
+  /* Антиалиасинг — матовый тактильный рендеринг */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+
+  background-color: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+
+  /* Предотвращаем горизонтальный скролл */
+  overflow-x: hidden;
+}
+
+/* Dot grid фон с мерцанием — реализован через Canvas в src/js/dots-bg.js */
+
+
+/* --------------------------------------------------------------------------
+   Scroll progress bar
+   -------------------------------------------------------------------------- */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+  z-index: 1100;
+  transform-origin: left;
+  pointer-events: none;
+  transition: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   Selection highlight
+   -------------------------------------------------------------------------- */
+
+::selection {
+  background-color: var(--accent);
+  color: #0A0A0A;
+}
+
+::-moz-selection {
+  background-color: var(--accent);
+  color: #0A0A0A;
+}
+
+
+/* Изображения */
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Ссылки — наследуют цвет, без подчёркивания по умолчанию */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Списки */
+ul,
+ol {
+  list-style: none;
+}
+
+/* Кнопки */
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+}
+
+/* Инпуты */
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Таблицы */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* Убираем outline по умолчанию, добавляем кастомный для доступности */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* SVG не получают случайный цвет */
+svg {
+  fill: currentColor;
+}
+
+/* Отключаем анимации для пользователей, предпочитающих без движения */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

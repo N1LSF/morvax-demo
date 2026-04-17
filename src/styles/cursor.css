@@ -1,0 +1,98 @@
+/* ==========================================================================
+   MORVAX — Custom Cursor
+   Только на устройствах с hover (мышь). Не показывается на тач-девайсах.
+   ========================================================================== */
+
+/* Прячем системный курсор только если JS добавил класс */
+body.has-custom-cursor,
+body.has-custom-cursor * {
+  cursor: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Структура: dot (быстрый) + ring (инерционный)
+   -------------------------------------------------------------------------- */
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10000;
+  will-change: transform;
+  border-radius: 50%;
+  /* GPU-слой сразу, избегаем перерасчёт */
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.3s var(--ease-spring), opacity 0.3s var(--ease-out-quart);
+  opacity: 0;
+}
+
+/* Показываем после первого движения мыши */
+body.cursor-ready .cursor-dot,
+body.cursor-ready .cursor-ring {
+  opacity: 1;
+}
+
+/* Маленькая акцентная точка — следует за мышью напрямую (нет lerp) */
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(212, 113, 74, 0.6);
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.15s var(--ease-spring), opacity 0.3s var(--ease-out-quart);
+  z-index: 10001;
+}
+
+/* Кольцо — с инерцией (lerp в JS), чуть крупнее */
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(212, 113, 74, 0.6);
+  background: transparent;
+  transform: translate(-50%, -50%) scale(1);
+  transition:
+    width   0.4s var(--ease-out-expo),
+    height  0.4s var(--ease-out-expo),
+    border-color 0.3s var(--ease-out-quart),
+    transform    0.1s linear,
+    opacity      0.3s var(--ease-out-quart);
+}
+
+/* --------------------------------------------------------------------------
+   Состояния при наведении на интерактивные элементы
+   -------------------------------------------------------------------------- */
+
+/* Кнопки, ссылки — кольцо расширяется и заполняется */
+body.cursor-hover .cursor-ring {
+  width: 56px;
+  height: 56px;
+  background: rgba(212, 113, 74, 0.08);
+  border-color: var(--accent);
+}
+
+body.cursor-hover .cursor-dot {
+  transform: translate(-50%, -50%) scale(0.5);
+}
+
+/* Текстовые поля — курсор сжимается в вертикальную черту */
+body.cursor-text .cursor-dot {
+  width: 2px;
+  height: 20px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+body.cursor-text .cursor-ring {
+  opacity: 0;
+}
+
+/* При клике — быстрый feedback */
+body.cursor-clicking .cursor-dot {
+  transform: translate(-50%, -50%) scale(0.6);
+}
+
+body.cursor-clicking .cursor-ring {
+  transform: translate(-50%, -50%) scale(0.8);
+}

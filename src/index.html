@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MORVAX. Компьютерные клубы Санкт-Петербурга</title>
+  <meta name="description" content="Сеть компьютерных клубов MORVAX в Санкт-Петербурге. Топовые ПК, атмосфера дорогого андеграунда." />
+
+  <!-- FOUC Prevention: скрываем reveal-элементы до загрузки JS -->
+  <script>document.documentElement.classList.add('reveal-hidden')</script>
+
+  <!-- Preconnect Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Oswald (заголовки, Cyrillic condensed) + Inter (основной текст) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Vite entry -->
+  <script type="module" src="/main.js"></script>
+
+  <!-- No-JS fallback: показать всё без анимаций если JS не загрузился -->
+  <noscript>
+    <style>
+      /* Hero */
+      .hero__eyebrow, .hero__title, .hero__subtitle, .hero__cta,
+      .hero__media-inner, .hero__trust {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+      /* Cursor & grain */
+      .cursor-dot, .cursor-ring { display: none; }
+      body::after { display: none; }
+      /* Scroll-reveal */
+      [data-reveal], [data-reveal-child] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Custom cursor (desktop only) -->
+  <div class="cursor-dot"  aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       HEADER
+       ===================================================================== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#hero" class="header__logo">
+        <img src="assets/logo-placeholder.svg" alt="MORVAX" width="60" height="18" />
+      </a>
+
+      <nav class="header__nav">
+        <a href="#pricing"   class="header__link" data-nav>Цены</a>
+        <a href="#locations" class="header__link" data-nav>Клубы</a>
+        <a href="#promos"    class="header__link" data-nav>Акции</a>
+        <a href="#faq"       class="header__link" data-nav>FAQ</a>
+      </nav>
+
+      <div class="header__right">
+        <div class="header__socials">
+          <a href="#" class="header__social" aria-label="Telegram">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2.003 9.77 16.6 4.27c.7-.26 1.31.17 1.09.87L15.5 15.55c-.17.58-.6.72-1.12.45l-3.1-2.28-1.5 1.44c-.17.17-.31.31-.63.31l.22-3.17 5.77-5.21c.25-.22-.055-.34-.39-.12L5.53 12.93l-3.09-.93c-.67-.21-.68-.67.14-.99z"/>
+            </svg>
+          </a>
+          <a href="#" class="header__social" aria-label="VKontakte">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.56 13.28c-.28-.37-1.21-1.44-1.21-1.44-.44-.54-.36-.78 0-1.26.01-.01 1.47-2.07 1.62-2.77.07-.3 0-.52-.43-.52h-1.43c-.36 0-.53.19-.62.4 0 0-.72 1.75-1.74 2.89-.33.33-.48.44-.66.44-.09 0-.22-.11-.22-.41V7.79c0-.36-.1-.52-.4-.52H10c-.22 0-.36.16-.36.32 0 .34.5.42.55 1.38v2.08c0 .46-.08.54-.26.54-.48 0-1.65-1.76-2.34-3.77-.14-.39-.27-.55-.64-.55H5.52c-.4 0-.49.19-.49.4 0 .37.49 2.22 2.27 4.66 1.19 1.71 2.86 2.63 4.39 2.63.91 0 1.03-.2 1.03-.55v-1.27c0-.4.08-.48.36-.48.2 0 .55.1 1.36.88 0 0 .91.91 1.19 1.28.28.37.56.42.9.42h1.43c.4 0 .6-.2.49-.59-.12-.39-.57-.94-.89-1.35z"/>
+            </svg>
+          </a>
+        </div>
+        <button class="btn btn--primary header__cta" data-booking-trigger>Забронировать</button>
+      </div>
+
+      <button class="header__burger" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Мобильный оверлей -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__nav">
+      <a href="#pricing"   class="mobile-menu__link" data-nav style="--i:0">Цены</a>
+      <a href="#locations" class="mobile-menu__link" data-nav style="--i:1">Клубы</a>
+      <a href="#promos"    class="mobile-menu__link" data-nav style="--i:2">Акции</a>
+      <a href="#faq"       class="mobile-menu__link" data-nav style="--i:3">FAQ</a>
+    </nav>
+    <button class="btn btn--primary mobile-menu__cta" data-booking-trigger>Забронировать</button>
+    <div class="mobile-menu__footer">
+      <div class="mobile-menu__socials">
+        <a href="#" aria-label="Telegram">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2.003 9.77 16.6 4.27c.7-.26 1.31.17 1.09.87L15.5 15.55c-.17.58-.6.72-1.12.45l-3.1-2.28-1.5 1.44c-.17.17-.31.31-.63.31l.22-3.17 5.77-5.21c.25-.22-.055-.34-.39-.12L5.53 12.93l-3.09-.93c-.67-.21-.68-.67.14-.99z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="VKontakte">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.56 13.28c-.28-.37-1.21-1.44-1.21-1.44-.44-.54-.36-.78 0-1.26.01-.01 1.47-2.07 1.62-2.77.07-.3 0-.52-.43-.52h-1.43c-.36 0-.53.19-.62.4 0 0-.72 1.75-1.74 2.89-.33.33-.48.44-.66.44-.09 0-.22-.11-.22-.41V7.79c0-.36-.1-.52-.4-.52H10c-.22 0-.36.16-.36.32 0 .34.5.42.55 1.38v2.08c0 .46-.08.54-.26.54-.48 0-1.65-1.76-2.34-3.77-.14-.39-.27-.55-.64-.55H5.52c-.4 0-.49.19-.49.4 0 .37.49 2.22 2.27 4.66 1.19 1.71 2.86 2.63 4.39 2.63.91 0 1.03-.2 1.03-.55v-1.27c0-.4.08-.48.36-.48.2 0 .55.1 1.36.88 0 0 .91.91 1.19 1.28.28.37.56.42.9.42h1.43c.4 0 .6-.2.49-.59-.12-.39-.57-.94-.89-1.35z"/>
+          </svg>
+        </a>
+      </div>
+      <a href="tel:+79315356829" class="mobile-menu__phone">+7 (931) 535-68-29</a>
+    </div>
+  </div>
+
+  <!-- Fixed bottom bar (мобайл) -->
+  <div class="bottom-bar" id="bottom-bar" hidden>
+    <button class="btn btn--primary bottom-bar__cta" data-booking-trigger>Забронировать</button>
+  </div>
+
+  <!-- Booking modal -->
+  <div class="booking-modal" id="booking-modal" aria-hidden="true">
+    <div class="booking-modal__backdrop"></div>
+    <div class="booking-modal__sheet">
+      <p class="booking-modal__title">Куда хочешь?</p>
+      <a href="#" class="booking-modal__option">
+        <span class="booking-modal__pin">📍</span>
+        <div>
+          <strong>Мурино</strong>
+          <span>Екатерининская 23 · м. Девяткино</span>
+        </div>
+      </a>
+      <a href="#" class="booking-modal__option">
+        <span class="booking-modal__pin">📍</span>
+        <div>
+          <strong>Обводный канал</strong>
+          <span>Тюшина 22 · м. Обводный канал</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+
+  <!-- =====================================================================
+       Секция: Hero — full-bleed background video
+       ===================================================================== -->
+  <section id="hero" class="hero section section--flush">
+
+    <!-- ── Фоновый слой: видео (десктоп) / изображение (мобайл) ── -->
+    <div class="hero__bg" aria-hidden="true">
+      <video
+        class="hero__bg-video js-video-media"
+        muted playsinline preload="metadata"
+        poster="/media/hero-poster.jpg"
+      >
+        <source src="/media/hero-video.mp4" type="video/mp4">
+      </video>
+      <!-- Мобайл: статичное изображение вместо видео -->
+      <img
+        class="hero__bg-img js-video-img"
+        src="/media/hero-mobile.jpg"
+        alt=""
+        aria-hidden="true"
+      >
+      <!-- Затемняющий градиент -->
+      <div class="hero__bg-overlay"></div>
+    </div>
+
+    <!-- ── Контент ── -->
+    <div class="container hero__body">
+      <div class="hero__content">
+
+        <span class="hero__eyebrow">Санкт-Петербург · 2 клуба</span>
+
+        <h1 class="hero__title">
+          Играй на топовом железе
+          <span class="hero__accent">от 100₽/час</span>
+          <span class="hero__title-rule" aria-hidden="true"></span>
+        </h1>
+
+        <p class="hero__subtitle">
+          Сеть компьютерных клубов в Петербурге.
+          RTX 5070 Ti · 240Hz мониторы · PS5 Pro.
+          Круглосуточно.
+        </p>
+
+        <div class="hero__cta">
+          <button class="btn btn--primary btn--lg" data-booking-trigger>Забронировать место</button>
+          <a href="#pricing" class="hero__link" data-nav>Смотреть цены</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust bar — marquee belt -->
+    <div class="hero__trust" aria-label="Факты о MORVAX">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span class="marquee__item">2 клуба в СПб</span>
+          <span class="marquee__sep" aria-hidden="true">◆</span>
+          <span class="marquee__item">RTX 5070 Ti</span>
+          <span class="marquee__sep" aria-hidden="true">◆</span>
+          <span class="marquee__item">240Hz мониторы</span>
+          <span class="marquee__sep" aria-hidden="true">◆</span>
+          <span class="marquee__item">Открыто 24/7</span>
+          <span class="marquee__sep" aria-hidden="true">◆</span>
+          <span class="marquee__item">Частные зоны</span>
+          <span class="marquee__sep" aria-hidden="true">◆</span>
+          <span class="marquee__item">5.0 рейтинг</span>
+          <span class="marquee__sep" aria-hidden="true">◆</span>
+          <span class="marquee__item">PS5 Pro</span>
+          <span class="marquee__sep" aria-hidden="true">◆</span>
+          <span class="marquee__item">1500+ гостей</span>
+          <span class="marquee__sep" aria-hidden="true">◆</span>
+          <!-- Дубль для бесшовного цикла -->
+          <span class="marquee__item">2 клуба в СПб</span>
+          <span class="marquee__sep" aria-hidden="true">◆</span>
+          <span class="marquee__item">RTX 5070 Ti</span>
+          <span class="marquee__sep" aria-hidden="true">◆</span>
+          <span class="marquee__item">240Hz мониторы</span>
+          <span class="marquee__sep" aria-hidden="true">◆</span>
+          <span class="marquee__item">Открыто 24/7</span>
+          <span class="marquee__sep" aria-hidden="true">◆</span>
+          <span class="marquee__item">Частные зоны</span>
+          <span class="marquee__sep" aria-hidden="true">◆</span>
+          <span class="marquee__item">5.0 рейтинг</span>
+          <span class="marquee__sep" aria-hidden="true">◆</span>
+          <span class="marquee__item">PS5 Pro</span>
+          <span class="marquee__sep" aria-hidden="true">◆</span>
+          <span class="marquee__item">1500+ гостей</span>
+          <span class="marquee__sep" aria-hidden="true">◆</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       Секция: Pricing (Тарифы) — Phase-based morph flow
+       ===================================================================== -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+
+      <!-- Section header -->
+      <div class="pricing__intro" data-reveal>
+        <span class="eyebrow">Тарифы</span>
+        <h2 class="pricing__heading">Выбери свой клуб</h2>
+        <p class="pricing__subtext">Кликни на клуб, и сразу увидишь все зоны и цены</p>
+      </div>
+
+      <!-- Stage: hosts Phase 1 and Phase 2 -->
+      <div class="pricing__stage" id="pricing-stage" data-reveal data-reveal-delay="1">
+
+        <!-- ── ФАЗА 1: выбор клуба ── -->
+        <div class="pricing__phase pricing__phase--select" id="pricing-phase-select">
+
+          <div class="pricing__club-card"
+               data-club="murino"
+               tabindex="0"
+               role="button"
+               aria-label="Выбрать клуб Мурино — Екатерининская 23">
+            <div class="pricing__club-media">
+              <video class="pricing__club-video js-video-media" muted playsinline preload="metadata">
+                <source src="/media/video-club-ekaterininskaya.mp4" type="video/mp4">
+              </video>
+              <!-- Мобайл: фото вместо видео -->
+              <img
+                class="pricing__club-video-img js-video-img"
+                src="/media/photo-club-murino.jpg"
+                alt="Клуб Мурино — Екатерининская 23"
+                aria-hidden="true"
+              >
+              <!-- Заглушка: показывается если видео/фото не загружены -->
+              <div class="pricing__club-video-fallback" aria-hidden="true">
+                <span class="brand-name">MORVAX</span>
+              </div>
+            </div>
+            <div class="pricing__club-overlay">
+              <div class="pricing__club-badge" aria-hidden="true">Выбрать</div>
+              <div class="pricing__club-info">
+                <span class="pricing__club-addr">Екатерининская 23</span>
+                <h3 class="pricing__club-title">Мурино</h3>
+                <span class="pricing__club-metro">м. Девяткино</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pricing__club-card"
+               data-club="obvodniy"
+               tabindex="0"
+               role="button"
+               aria-label="Выбрать клуб Обводный канал — Тюшина 22">
+            <div class="pricing__club-media">
+              <video class="pricing__club-video js-video-media" muted playsinline preload="metadata">
+                <source src="/media/video-club-tyushina.mp4" type="video/mp4">
+              </video>
+              <!-- Мобайл: фото вместо видео -->
+              <img
+                class="pricing__club-video-img js-video-img"
+                src="/media/photo-club-obvodniy.jpg"
+                alt="Клуб Обводный канал — Тюшина 22"
+                aria-hidden="true"
+              >
+              <!-- Заглушка: показывается если видео/фото не загружены -->
+              <div class="pricing__club-video-fallback" aria-hidden="true">
+                <span class="brand-name">MORVAX</span>
+              </div>
+            </div>
+            <div class="pricing__club-overlay">
+              <div class="pricing__club-badge" aria-hidden="true">Выбрать</div>
+              <div class="pricing__club-info">
+                <span class="pricing__club-addr">Тюшина 22</span>
+                <h3 class="pricing__club-title">Обводный канал</h3>
+                <span class="pricing__club-metro">м. Обводный канал</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /phase-select -->
+
+
+        <!-- ── ФАЗА 2: детальный просмотр ── -->
+        <div class="pricing__phase pricing__phase--detail"
+             id="pricing-phase-detail"
+             aria-hidden="true">
+
+          <!-- Верхняя строка: кнопка назад + горизонтальные табы зон -->
+          <div class="pricing__zone-tabs-row">
+            <button class="pricing__back-btn" id="pricing-back" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              Сменить клуб
+            </button>
+            <nav class="pricing__zone-menu"
+                 id="pricing-zone-menu"
+                 role="tablist"
+                 aria-label="Выбор зоны">
+              <!-- JS renders zone buttons -->
+            </nav>
+          </div>
+
+          <!-- Левая панель: медиа зоны -->
+          <div class="pricing__media-panel" id="pricing-media-panel">
+            <!-- Zone image placeholder — JS populates -->
+            <div class="pricing__zone-visual">
+              <div class="pricing__zone-visual-inner" id="pricing-zone-visual-inner">
+                <!-- populated by JS -->
+              </div>
+            </div>
+            <!-- Club name + address below image -->
+            <div class="pricing__media-club-badge" id="pricing-media-badge">
+              <!-- populated by JS -->
+            </div>
+          </div>
+
+          <!-- Правая панель: цены -->
+          <div class="pricing__menu-panel" id="pricing-menu-panel">
+
+            <div class="pricing__day-toggle">
+              <button class="pricing__day-btn is-active" data-day="weekday" type="button">Будни</button>
+              <button class="pricing__day-btn"           data-day="weekend" type="button">Выходные</button>
+              <span class="pricing__day-indicator" aria-hidden="true"></span>
+            </div>
+
+            <div class="pricing__price-table"
+                 id="pricing-price-table"
+                 role="tabpanel">
+              <!-- JS renders price rows -->
+            </div>
+
+            <div class="pricing__specs-panel" id="pricing-specs-panel">
+              <!-- JS renders hardware specs -->
+            </div>
+
+            <button class="btn btn--primary pricing__book-btn"
+                    data-booking-trigger
+                    type="button">
+              Забронировать
+            </button>
+
+          </div><!-- /menu-panel -->
+
+        </div><!-- /phase-detail -->
+
+      </div><!-- /pricing__stage -->
+
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       Секция: Atmosphere (Бенто-сетка)
+       ===================================================================== -->
+  <section id="atmosphere" class="atmosphere">
+    <div class="container">
+
+      <div class="atmosphere__header" data-reveal>
+        <span class="eyebrow">Атмосфера</span>
+        <h2 class="atmosphere__heading">
+          Не просто клуб.<br>Место, куда возвращаются
+        </h2>
+      </div>
+
+      <!-- Бенто-сетка: 3 колонки × 2 ряда -->
+      <div class="atmosphere__grid" data-reveal-stagger>
+
+        <!-- Ряд 1, ячейка 1: фото — рабочее место -->
+        <div class="atm-photo" data-reveal-child>
+          <div class="atm-photo__inner">
+            <img src="/media/atm-photo-1.jpg" alt="Рабочее место крупным планом" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Ряд 1, ячейка 2: карточка — цифры -->
+        <div class="atm-card" data-reveal-child>
+          <div class="atm-stat">
+            <span class="atm-stat__number" data-count="27">27</span>
+            <span class="atm-stat__unit">ПК</span>
+          </div>
+          <div class="atm-tags">
+            <span class="atm-tag">27 ПК</span>
+            <span class="atm-tag">6 PS5 Pro</span>
+            <span class="atm-tag">2 VIP-комнаты</span>
+          </div>
+          <p class="atm-card__body">Всегда свободное место: бронь занимает 30 секунд.</p>
+        </div>
+
+        <!-- Ряд 1, ячейка 3: фото — зона отдыха -->
+        <div class="atm-photo" data-reveal-child>
+          <div class="atm-photo__inner">
+            <img src="/media/atm-photo-2.jpg" alt="Зона отдыха и диваны" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Ряд 2, ячейка 1: карточка — кресла -->
+        <div class="atm-card" data-reveal-child>
+          <div class="atm-card__icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5H7V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>
+          </div>
+          <p class="atm-card__title">Кресла ThunderX3</p>
+          <div class="atm-list">
+            <div class="atm-list__item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Поясничная поддержка
+            </div>
+            <div class="atm-list__item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              4D подлокотники
+            </div>
+            <div class="atm-list__item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              До 150 кг нагрузки
+            </div>
+          </div>
+        </div>
+
+        <!-- Ряд 2, ячейка 2: фото — общий зал -->
+        <div class="atm-photo" data-reveal-child>
+          <div class="atm-photo__inner">
+            <img src="/media/atm-photo-3.jpg" alt="Общий зал с подсветкой" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Ряд 2, ячейка 3: карточка — еда -->
+        <div class="atm-card" data-reveal-child>
+          <div class="atm-card__icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" x2="18" y1="17" y2="17"/></svg>
+          </div>
+          <p class="atm-card__title">Снеки и горячее</p>
+          <div class="atm-list">
+            <div class="atm-list__item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Энергетики и лимонады
+            </div>
+            <div class="atm-list__item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Роллы и сэндвичи
+            </div>
+            <div class="atm-list__item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Доставка прямо к месту
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       Секция: Promos (Акции)
+       ===================================================================== -->
+  <section id="promos" class="promos">
+    <div class="container">
+
+      <div data-reveal>
+        <span class="eyebrow">Акции</span>
+        <h2 class="promos__heading">Бонусы, которые реально работают</h2>
+      </div>
+
+      <!-- Hero-акция -->
+      <div class="promo-hero" data-reveal="scale">
+        <div class="promo-hero__content">
+          <span class="promo-hero__eyebrow">Главная акция</span>
+          <h3 class="promo-hero__title">Первый визит:<br>3 часа бесплатно</h3>
+          <p class="promo-hero__desc">
+            Подпишись на наши соцсети + оставь отзыв = 3 часа
+            бесплатной игры на любом месте в любом клубе.
+          </p>
+          <div>
+            <button class="btn btn--primary" data-booking-trigger>Забронировать первый визит</button>
+          </div>
+        </div>
+
+        <div class="promo-hero__visual" aria-hidden="true">
+          <img src="assets/star.svg" alt="" width="125" height="125" />
+        </div>
+      </div>
+
+      <!-- Сетка остальных акций -->
+      <div class="promos__grid" data-reveal-stagger>
+
+        <!-- 1. День рождения -->
+        <div class="promo-card" data-reveal-child>
+          <div class="promo-card__icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2 1 2 1"/><line x1="2" x2="22" y1="21" y2="21"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4 8.5 2 10 4l1.5-2L13 4l1.5-2L16 4l1.5-2L19 4"/></svg>
+          </div>
+          <h4 class="promo-card__title">День рождения</h4>
+          <p class="promo-card__desc">Удвоение баланса в день рождения. Расскажи администратору, и мы оформим бонус.</p>
+        </div>
+
+        <!-- 2. Сквад 5+ -->
+        <div class="promo-card" data-reveal-child>
+          <div class="promo-card__icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h4 class="promo-card__title">Сквад 5+</h4>
+          <p class="promo-card__desc">Приходите компанией от 5 человек: каждый получает бонусный час к сессии.</p>
+        </div>
+
+        <!-- 3. Турниры -->
+        <div class="promo-card" data-reveal-child>
+          <div class="promo-card__icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          </div>
+          <h4 class="promo-card__title">Турниры</h4>
+          <p class="promo-card__desc">Регулярные турниры по CS2, Dota 2, Valorant. Призы и бесплатные часы победителям.</p>
+        </div>
+
+        <!-- 4. Кейсы -->
+        <div class="promo-card" data-reveal-child>
+          <div class="promo-card__icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" x2="12" y1="12" y2="17"/><line x1="9.5" x2="14.5" y1="14.5" y2="14.5"/></svg>
+          </div>
+          <h4 class="promo-card__title">Кейсы</h4>
+          <p class="promo-card__desc">После каждой сессии крути кейс и выигрывай дополнительное время или скидки.</p>
+        </div>
+
+        <!-- 5. Эспандер -->
+        <div class="promo-card" data-reveal-child>
+          <div class="promo-card__icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="15" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" x2="6" y1="9" y2="21"/></svg>
+          </div>
+          <h4 class="promo-card__title">Эспандер</h4>
+          <p class="promo-card__desc">Закрой 100 кг на эспандере у стойки: получи 30 минут бесплатно. Серьёзно.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       Секция: Locations (Наши клубы / карта)
+       ===================================================================== -->
+  <section id="locations" class="locations">
+    <div class="container">
+
+      <div data-reveal>
+        <span class="eyebrow">Адреса</span>
+        <h2 class="locations__heading">3 клуба в Петербурге.<br>Найди ближайший.</h2>
+      </div>
+
+      <div class="locations__layout">
+
+        <!-- Карта -->
+        <div class="locations__map-wrap" data-reveal="scale">
+          <div class="locations__map" id="map">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <p class="locations__map-placeholder">
+              Яндекс.Карта<br>
+              <span style="opacity:.5">(API подключу позже)</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Список локаций -->
+        <div class="locations__list" data-reveal-stagger>
+
+          <!-- Мурино -->
+          <div class="location-card" data-reveal-child>
+            <div class="location-card__header">
+              <h3 class="location-card__name">Мурино</h3>
+              <span class="location-card__badge">Открыто</span>
+            </div>
+            <p class="location-card__address">Екатерининская ул., 23</p>
+            <div class="location-card__metro">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 4-4 4 4"/><path d="M12 8v8"/></svg>
+              м. Девяткино · 5 мин пешком
+            </div>
+            <div class="location-card__cta">
+              <button class="btn btn--ghost btn--sm" data-booking-trigger>Забронировать</button>
+            </div>
+          </div>
+
+          <!-- Обводный канал -->
+          <div class="location-card" data-reveal-child>
+            <div class="location-card__header">
+              <h3 class="location-card__name">Обводный канал</h3>
+              <span class="location-card__badge">Открыто</span>
+            </div>
+            <p class="location-card__address">Тюшина ул., 22</p>
+            <div class="location-card__metro">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 4-4 4 4"/><path d="M12 8v8"/></svg>
+              м. Обводный канал · 3 мин пешком
+            </div>
+            <div class="location-card__cta">
+              <button class="btn btn--ghost btn--sm" data-booking-trigger>Забронировать</button>
+            </div>
+          </div>
+
+          <!-- Скоро -->
+          <div class="location-card" data-reveal-child>
+            <div class="location-card__header">
+              <h3 class="location-card__name">Скоро · 2026</h3>
+              <span class="location-card__badge" style="background: rgba(255,255,255,0.05); color: var(--text-muted); border-color: rgba(255,255,255,0.08)">Скоро</span>
+            </div>
+            <p class="location-card__address">Адрес будет объявлен</p>
+            <div class="location-card__metro">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" x2="6" y1="1" y2="4"/><line x1="10" x2="10" y1="1" y2="4"/><line x1="14" x2="14" y1="1" y2="4"/></svg>
+              Подпишись, чтобы узнать первым
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       Секция: Reviews (Отзывы)
+       ===================================================================== -->
+  <section id="reviews" class="reviews">
+
+    <!-- Шапка: рейтинг -->
+    <div class="container reviews__header" data-reveal>
+      <span class="reviews__score">5.0</span>
+      <div class="reviews__stars" aria-label="5 звёзд">
+        <!-- 5 SVG-звёзд -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="reviews__meta">на Яндекс.Картах · 200+ отзывов</p>
+    </div>
+
+    <!-- Двойная лента -->
+    <div class="reviews__belt" data-reveal>
+
+      <!-- Верхний ряд → влево -->
+      <div class="reviews__row reviews__row--left" aria-hidden="true">
+        <div class="reviews__track">
+          <!-- Оригинальный набор -->
+          <div class="review-card">
+            <div class="review-card__header">
+              <span class="review-card__name">Александр К.</span>
+              <div class="review-card__stars">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="review-card__text">Лучший клуб в городе, прихожу каждую неделю. Железо топовое, атмосфера особая, не чувствуешь себя в подвале.</p>
+            <span class="review-card__source">Яндекс.Карты</span>
+          </div>
+          <div class="review-card">
+            <div class="review-card__header">
+              <span class="review-card__name">Дарья М.</span>
+              <div class="review-card__stars">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="review-card__text">Топовое железо, ни одного лага за 5 часов. RTX 4090, просто мечта. Кресла удобные, всё чисто и аккуратно.</p>
+            <span class="review-card__source">Яндекс.Карты</span>
+          </div>
+          <div class="review-card">
+            <div class="review-card__header">
+              <span class="review-card__name">Илья В.</span>
+              <div class="review-card__stars">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="review-card__text">Отмечали ДР, всё было идеально. Взяли VIP-зону на 6 человек, персонал помог с организацией, торт принесли сами.</p>
+            <span class="review-card__source">Яндекс.Карты</span>
+          </div>
+          <div class="review-card">
+            <div class="review-card__header">
+              <span class="review-card__name">Максим Г.</span>
+              <div class="review-card__stars">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="review-card__text">Прихожу уже полгода. 240Hz мониторы: это небо и земля по сравнению с домашним 60Hz. Засыпать после этого не хочется.</p>
+            <span class="review-card__source">Яндекс.Карты</span>
+          </div>
+          <!-- Дубль для бесшовного цикла -->
+          <div class="review-card">
+            <div class="review-card__header">
+              <span class="review-card__name">Александр К.</span>
+              <div class="review-card__stars">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="review-card__text">Лучший клуб в городе, прихожу каждую неделю. Железо топовое, атмосфера особая, не чувствуешь себя в подвале.</p>
+            <span class="review-card__source">Яндекс.Карты</span>
+          </div>
+          <div class="review-card">
+            <div class="review-card__header">
+              <span class="review-card__name">Дарья М.</span>
+              <div class="review-card__stars">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="review-card__text">Топовое железо, ни одного лага за 5 часов. RTX 4090, просто мечта. Кресла удобные, всё чисто и аккуратно.</p>
+            <span class="review-card__source">Яндекс.Карты</span>
+          </div>
+          <div class="review-card">
+            <div class="review-card__header">
+              <span class="review-card__name">Илья В.</span>
+              <div class="review-card__stars">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="review-card__text">Отмечали ДР, всё было идеально. Взяли VIP-зону на 6 человек, персонал помог с организацией, торт принесли сами.</p>
+            <span class="review-card__source">Яндекс.Карты</span>
+          </div>
+          <div class="review-card">
+            <div class="review-card__header">
+              <span class="review-card__name">Максим Г.</span>
+              <div class="review-card__stars">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="review-card__text">Прихожу уже полгода. 240Hz мониторы: это небо и земля по сравнению с домашним 60Hz. Засыпать после этого не хочется.</p>
+            <span class="review-card__source">Яндекс.Карты</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Нижний ряд → вправо -->
+      <div class="reviews__row reviews__row--right" aria-hidden="true">
+        <div class="reviews__track">
+          <div class="review-card">
+            <div class="review-card__header">
+              <span class="review-card__name">Никита Р.</span>
+              <div class="review-card__stars">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="review-card__text">VIP-комната на двоих: отдельный кайф. Никто не мешает, освещение настраивается, акустика крутая. Дорого, но того стоит.</p>
+            <span class="review-card__source">Яндекс.Карты</span>
+          </div>
+          <div class="review-card">
+            <div class="review-card__header">
+              <span class="review-card__name">Полина С.</span>
+              <div class="review-card__stars">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="review-card__text">Пришла с подругой поиграть в Stardew Valley, не поверите: провели там 6 часов. Уютно и без лишнего шума. Будем ещё.</p>
+            <span class="review-card__source">Яндекс.Карты</span>
+          </div>
+          <div class="review-card">
+            <div class="review-card__header">
+              <span class="review-card__name">Роман Т.</span>
+              <div class="review-card__stars">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="review-card__text">Персонал всегда вежливый, помогают с настройкой под конкретную игру. Мышь и клавиатуру можно менять на другие модели.</p>
+            <span class="review-card__source">Яндекс.Карты</span>
+          </div>
+          <div class="review-card">
+            <div class="review-card__header">
+              <span class="review-card__name">Егор Л.</span>
+              <div class="review-card__stars">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="review-card__text">Сыграли турнир по Valorant. Организация на уровне, стримили на большой экран. Приз: 3 часа бесплатно каждому в команде.</p>
+            <span class="review-card__source">Яндекс.Карты</span>
+          </div>
+          <!-- Дубль -->
+          <div class="review-card">
+            <div class="review-card__header">
+              <span class="review-card__name">Никита Р.</span>
+              <div class="review-card__stars">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="review-card__text">VIP-комната на двоих: отдельный кайф. Никто не мешает, освещение настраивается, акустика крутая. Дорого, но того стоит.</p>
+            <span class="review-card__source">Яндекс.Карты</span>
+          </div>
+          <div class="review-card">
+            <div class="review-card__header">
+              <span class="review-card__name">Полина С.</span>
+              <div class="review-card__stars">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="review-card__text">Пришла с подругой поиграть в Stardew Valley, не поверите: провели там 6 часов. Уютно и без лишнего шума. Будем ещё.</p>
+            <span class="review-card__source">Яндекс.Карты</span>
+          </div>
+          <div class="review-card">
+            <div class="review-card__header">
+              <span class="review-card__name">Роман Т.</span>
+              <div class="review-card__stars">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="review-card__text">Персонал всегда вежливый, помогают с настройкой под конкретную игру. Мышь и клавиатуру можно менять на другие модели.</p>
+            <span class="review-card__source">Яндекс.Карты</span>
+          </div>
+          <div class="review-card">
+            <div class="review-card__header">
+              <span class="review-card__name">Егор Л.</span>
+              <div class="review-card__stars">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="review-card__text">Сыграли турнир по Valorant. Организация на уровне, стримили на большой экран. Приз: 3 часа бесплатно каждому в команде.</p>
+            <span class="review-card__source">Яндекс.Карты</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="container reviews__cta" data-reveal>
+      <a href="https://yandex.ru/maps" class="reviews__all-link" target="_blank" rel="noopener">
+        Читать все отзывы на Яндекс.Картах
+      </a>
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================================
+       Секция: FAQ
+       ===================================================================== -->
+  <section id="faq" class="faq">
+    <div class="container">
+
+      <div class="faq__header" data-reveal>
+        <span class="eyebrow">Вопросы</span>
+        <h2 class="faq__heading">Частые вопросы</h2>
+      </div>
+
+      <div class="faq__list" data-faq data-reveal-stagger>
+
+        <!-- 1 -->
+        <div class="faq-item" data-reveal-child>
+          <button class="faq-trigger" aria-expanded="false">
+            Можно прийти без брони?
+            <span class="faq-trigger__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-content" role="region">
+            <div class="faq-content__inner">
+              <p class="faq-content__body">
+                Да, принимаем без записи, если есть свободные места. Но в выходные и вечером по будням бывает полная загрузка.
+                Рекомендуем бронировать онлайн заранее: это быстро, занимает 30 секунд и гарантирует место.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="faq-item" data-reveal-child>
+          <button class="faq-trigger" aria-expanded="false">
+            Какое у вас железо?
+            <span class="faq-trigger__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-content" role="region">
+            <div class="faq-content__inner">
+              <p class="faq-content__body">
+                Конфигурации различаются по зонам. Стандарт: RTX 4070 + i7 13700K + 32 ГБ RAM + 240Hz монитор.
+                VIP и DUO-зоны: RTX 4090 + i9 + 64 ГБ RAM + 240Hz 27". Полные характеристики: в разделе «Цены».
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="faq-item" data-reveal-child>
+          <button class="faq-trigger" aria-expanded="false">
+            Можно со своей едой?
+            <span class="faq-trigger__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-content" role="region">
+            <div class="faq-content__inner">
+              <p class="faq-content__body">
+                Да, приносить еду не запрещено. У нас есть холодильник и микроволновка.
+                Также можно заказать доставку прямо к месту: мы примем курьера на стойке.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="faq-item" data-reveal-child>
+          <button class="faq-trigger" aria-expanded="false">
+            С какого возраста пускаете?
+            <span class="faq-trigger__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-content" role="region">
+            <div class="faq-content__inner">
+              <p class="faq-content__body">
+                Гостей до 16 лет принимаем до 22:00 при наличии согласия родителей или в их сопровождении.
+                С 16 лет: без ограничений в любое время. Ночные сессии (после 22:00): только с 18 лет.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="faq-item" data-reveal-child>
+          <button class="faq-trigger" aria-expanded="false">
+            Можно отметить День Рождения?
+            <span class="faq-trigger__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-content" role="region">
+            <div class="faq-content__inner">
+              <p class="faq-content__body">
+                Конечно! Бронируй VIP-зону или несколько мест заранее, сообщи дату, и мы подготовим
+                именинника: удвоим баланс и поможем с организацией праздника прямо в клубе.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="faq-item" data-reveal-child>
+          <button class="faq-trigger" aria-expanded="false">
+            Как работает система лояльности?
+            <span class="faq-trigger__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-content" role="region">
+            <div class="faq-content__inner">
+              <p class="faq-content__body">
+                За каждую сессию начисляются баллы на внутренний счёт. Баллы конвертируются в бесплатные часы.
+                Уровни: Стандарт → Серебро → Золото → Элита. С каждым уровнем растут начисления и появляются
+                привилегии: приоритетная бронь, скидки, закрытые ивенты.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       Финальный CTA
+       ===================================================================== -->
+  <section class="final-cta">
+    <div class="container final-cta__inner">
+      <span class="final-cta__eyebrow" data-reveal>Начни сейчас</span>
+      <h2 class="final-cta__heading" data-reveal>
+        Первый визит<br>
+        <span>3 часа бесплатно.</span><br>
+        Попробуй и реши сам.
+      </h2>
+      <p class="final-cta__sub" data-reveal>
+        Подпишись на соцсети, оставь отзыв и получи 3 часа в подарок
+        на любом месте в любом из наших клубов.
+      </p>
+      <div data-reveal>
+        <button class="btn btn--primary btn--lg" data-booking-trigger>Забронировать место</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       Footer
+       ===================================================================== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer__grid">
+
+        <!-- Колонка 1: Бренд -->
+        <div class="footer__brand">
+          <a href="#hero" class="footer__logo">
+            <img src="assets/logo-placeholder.svg" alt="MORVAX" width="90" height="24" />
+          </a>
+          <p class="footer__tagline">
+            Сеть компьютерных клубов в Санкт-Петербурге. Дорогой андеграунд.
+          </p>
+        </div>
+
+        <!-- Колонка 2: Навигация -->
+        <div>
+          <p class="footer__col-title">Навигация</p>
+          <nav class="footer__nav">
+            <a href="#pricing"   class="footer__nav-link">Цены</a>
+            <a href="#locations" class="footer__nav-link">Клубы</a>
+            <a href="#promos"    class="footer__nav-link">Акции</a>
+            <a href="#faq"       class="footer__nav-link">FAQ</a>
+          </nav>
+        </div>
+
+        <!-- Колонка 3: Соцсети -->
+        <div>
+          <p class="footer__col-title">Соцсети</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-link" aria-label="Telegram">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.003 9.77 16.6 4.27c.7-.26 1.31.17 1.09.87L15.5 15.55c-.17.58-.6.72-1.12.45l-3.1-2.28-1.5 1.44c-.17.17-.31.31-.63.31l.22-3.17 5.77-5.21c.25-.22-.055-.34-.39-.12L5.53 12.93l-3.09-.93c-.67-.21-.68-.67.14-.99z"/>
+              </svg>
+              Telegram
+            </a>
+            <a href="#" class="footer__social-link" aria-label="ВКонтакте">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.56 13.28c-.28-.37-1.21-1.44-1.21-1.44-.44-.54-.36-.78 0-1.26.01-.01 1.47-2.07 1.62-2.77.07-.3 0-.52-.43-.52h-1.43c-.36 0-.53.19-.62.4 0 0-.72 1.75-1.74 2.89-.33.33-.48.44-.66.44-.09 0-.22-.11-.22-.41V7.79c0-.36-.1-.52-.4-.52H10c-.22 0-.36.16-.36.32 0 .34.5.42.55 1.38v2.08c0 .46-.08.54-.26.54-.48 0-1.65-1.76-2.34-3.77-.14-.39-.27-.55-.64-.55H5.52c-.4 0-.49.19-.49.4 0 .37.49 2.22 2.27 4.66 1.19 1.71 2.86 2.63 4.39 2.63.91 0 1.03-.2 1.03-.55v-1.27c0-.4.08-.48.36-.48.2 0 .55.1 1.36.88 0 0 .91.91 1.19 1.28.28.37.56.42.9.42h1.43c.4 0 .6-.2.49-.59-.12-.39-.57-.94-.89-1.35z"/>
+              </svg>
+              ВКонтакте
+            </a>
+          </div>
+        </div>
+
+        <!-- Колонка 4: Контакты -->
+        <div>
+          <p class="footer__col-title">Контакты</p>
+          <div class="footer__contacts">
+            <a href="tel:+79315356829" class="footer__contact-link">+7 (931) 535-68-29</a>
+            <a href="mailto:hello@morvax.ru" class="footer__contact-link">hello@morvax.ru</a>
+            <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 8px;">
+              Работаем 24/7
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Нижняя строка -->
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2026 <span class="brand-name">MORVAX</span>. Все права защищены.</p>
+        <div class="footer__legal">
+          <a href="#">Политика конфиденциальности</a>
+          <a href="#">Пользовательское соглашение</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

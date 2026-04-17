@@ -1,0 +1,204 @@
+/* ==========================================================================
+   MORVAX — Section: Locations (Наши клубы)
+   ========================================================================== */
+
+.locations {
+  padding: var(--space-5xl) 0;
+}
+
+.locations__heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: var(--space-3xl);
+}
+
+
+/* --------------------------------------------------------------------------
+   Layout: карта 60% / список 40%
+   -------------------------------------------------------------------------- */
+
+.locations__layout {
+  display: grid;
+  grid-template-columns: 60fr 40fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+
+/* --------------------------------------------------------------------------
+   Карта
+   -------------------------------------------------------------------------- */
+
+.locations__map-wrap {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  position: sticky;
+  top: 80px; /* прилипает при скролле списка */
+}
+
+.locations__map {
+  width: 100%;
+  height: 500px;
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.locations__map-placeholder {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.locations__map-placeholder svg {
+  color: var(--text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+
+/* --------------------------------------------------------------------------
+   Список локаций
+   -------------------------------------------------------------------------- */
+
+.locations__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.location-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-left: 3px solid transparent;
+  border-radius: var(--radius-md);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition:
+    background-color 0.3s var(--ease-out-quart),
+    border-left-color 0.3s var(--ease-out-quart),
+    transform         0.3s var(--ease-spring);
+  cursor: pointer;
+}
+
+.location-card:hover,
+.location-card.is-active {
+  background: var(--bg-card-hover);
+  border-left-color: var(--accent);
+}
+
+.location-card:hover {
+  transform: translateX(4px);
+}
+
+.location-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.location-card__name {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-snug);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.location-card__badge {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-muted);
+  border: 1px solid rgba(212, 113, 74, 0.2);
+  border-radius: var(--radius-full);
+  padding: 3px 10px;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.location-card__address {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.location-card__metro {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.location-card__metro svg {
+  flex-shrink: 0;
+}
+
+.location-card__cta {
+  margin-top: var(--space-xs);
+}
+
+
+/* --------------------------------------------------------------------------
+   Адаптив
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .locations__layout {
+    grid-template-columns: 55fr 45fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .locations__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .locations__map-wrap {
+    position: static;
+  }
+
+  .locations__map {
+    height: 280px;
+  }
+
+  /* Горизонтальный скролл карточек на мобайле */
+  .locations__list {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    gap: var(--space-sm);
+    padding-bottom: var(--space-sm);
+  }
+
+  .locations__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .location-card {
+    min-width: 280px;
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+}
